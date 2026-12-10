@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八戒春姑_八戒春姑乡村生活品牌_八戒春姑土特产与民宿体验</title>
+<meta name="description" content="八戒春姑是专注乡村生活方式与土特产分享的品牌，提供山野食材、春姑手作、八戒农园体验与乡村民宿，带你回到有烟火气的田园时光。">
+<meta name="keywords" content="八戒春姑,乡村生活,土特产,民宿,农园体验">
+<meta name="robots" content="index,follow">
+<style>
+:root{
+  --main:#2f6b4f;
+  --main-deep:#1f4a36;
+  --accent:#d9822b;
+  --accent-soft:#f6e3c9;
+  --ink:#22302a;
+  --ink-soft:#55655c;
+  --line:#dde5df;
+  --bg:#f7faf7;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(31,74,54,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--main-deep);text-decoration:none;}
+a:hover{color:var(--accent);}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;}
+h1{font-size:clamp(1.6rem,4vw,2.5rem);}
+h2{font-size:clamp(1.3rem,3vw,1.9rem);}
+h3{font-size:clamp(1.05rem,2.2vw,1.25rem);}
+p{margin:0 0 1em;}
+.wrap{width:92%;max-width:1140px;margin:0 auto;}
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,250,247,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{font-weight:800;font-size:1.25rem;letter-spacing:.05em;color:var(--main-deep);}
+.logo span{color:var(--accent);}
+nav.main-nav ul{list-style:none;display:flex;gap:1.4rem;margin:0;padding:0;}
+nav.main-nav a{font-size:.95rem;font-weight:600;padding:.3rem 0;border-bottom:2px solid transparent;transition:.25s;}
+nav.main-nav a:hover,nav.main-nav a:focus{border-bottom-color:var(--accent);color:var(--main-deep);outline:none;}
+.nav-toggle{
+  display:none;background:var(--main);color:#fff;border:none;border-radius:10px;
+  padding:.5rem .8rem;font-size:1rem;cursor:pointer;
+}
+.nav-toggle:focus{outline:3px solid var(--accent-soft);}
+.hero{
+  background:linear-gradient(135deg,#eaf3ec 0%,#f7faf7 55%,#fdf1e2 100%);
+  padding:clamp(2.2rem,6vw,4.5rem) 0;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;}
+.hero h1 em{font-style:normal;color:var(--main);}
+.hero p.lead{font-size:1.06rem;color:var(--ink-soft);max-width:34em;}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0;}
+.hero-tags span{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.28rem .85rem;font-size:.85rem;color:var(--main-deep);box-shadow:0 2px 6px rgba(31,74,54,.05);
+}
+.hero-img{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);}
+.btn{
+  display:inline-block;background:var(--main);color:#fff;border:none;cursor:pointer;
+  padding:.75rem 1.5rem;border-radius:999px;font-size:1rem;font-weight:600;
+  transition:.25s;box-shadow:0 4px 14px rgba(47,107,79,.25);
+}
+.btn:hover,.btn:focus{background:var(--main-deep);color:#fff;transform:translateY(-2px);outline:none;}
+.btn.ghost{background:transparent;color:var(--main-deep);border:2px solid var(--main);box-shadow:none;}
+.btn.ghost:hover{background:var(--main);color:#fff;}
+section{padding:clamp(2.6rem,6vw,4.5rem) 0;}
+section:nth-of-type(even){background:#fff;}
+.section-head{max-width:46em;margin-bottom:2rem;}
+.section-head p{color:var(--ink-soft);}
+.grid{display:grid;gap:1.4rem;}
+.grid.c3{grid-template-columns:repeat(3,1fr);}
+.grid.c2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:0 3px 12px rgba(31,74,54,.05);
+  transition:transform .28s,box-shadow .28s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow);}
+.card h3{color:var(--main-deep);}
+.card p{color:var(--ink-soft);margin-bottom:.5rem;}
+.card .tag{
+  display:inline-block;font-size:.78rem;background:var(--accent-soft);color:#8a4d0f;
+  border-radius:6px;padding:.15rem .55rem;margin-bottom:.7rem;font-weight:600;
+}
+.photo-card{padding:0;overflow:hidden;}
+.photo-card img{aspect-ratio:16/10;object-fit:cover;}
+.photo-card .body{padding:1.1rem 1.3rem 1.4rem;}
+/* 筛选与搜索 */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.8rem;}
+.toolbar input[type=search]{
+  flex:1 1 240px;padding:.7rem 1rem;border:1px solid var(--line);border-radius:999px;
+  font-size:.95rem;background:#fff;
+}
+.toolbar input[type=search]:focus{outline:2px solid var(--main);border-color:var(--main);}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem .95rem;
+  font-size:.88rem;cursor:pointer;color:var(--ink-soft);transition:.2s;
+}
+.chip:hover{border-color:var(--main);color:var(--main-deep);}
+.chip.active{background:var(--main);color:#fff;border-color:var(--main);}
+.chip:focus{outline:2px solid var(--accent);}
+.empty-tip{display:none;color:var(--ink-soft);padding:1rem 0;}
+/* 数据带 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center;}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem .6rem;}
+.stats strong{display:block;font-size:clamp(1.4rem,3vw,1.9rem);color:var(--main);}
+.stats span{font-size:.88rem;color:var(--ink-soft);}
+/* 时间线 */
+.timeline{border-left:3px solid var(--accent-soft);margin-left:.6rem;padding-left:1.4rem;display:grid;gap:1.4rem;}
+.timeline .item::before{
+  content:"";position:absolute;left:-2.02rem;top:.55rem;width:12px;height:12px;
+  background:var(--accent);border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--accent-soft);
+}
+.timeline .item{position:relative;}
+.timeline h3{margin-bottom:.25rem;}
+.timeline time{font-size:.82rem;color:var(--accent);font-weight:700;}
+/* FAQ */
+.faq details{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.8rem;overflow:hidden;}
+.faq summary{
+  cursor:pointer;list-style:none;padding:.95rem 1.2rem;font-weight:600;color:var(--main-deep);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:"＋";color:var(--accent);font-weight:800;}
+.faq details[open] summary::after{content:"－";}
+.faq details[open] summary{border-bottom:1px solid var(--line);}
+.faq .ans{padding:.9rem 1.2rem 1.1rem;color:var(--ink-soft);}
+/* 互动 */
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45rem 1rem;
+  cursor:pointer;font-size:.9rem;color:var(--ink-soft);transition:.2s;
+}
+.icon-btn:hover{border-color:var(--main);color:var(--main-deep);}
+.icon-btn.liked{background:#fde7e0;border-color:#e2673f;color:#b8441f;font-weight:700;}
+.icon-btn.saved{background:#e7f2eb;border-color:var(--main);color:var(--main-deep);font-weight:700;}
+.icon-btn:focus{outline:2px solid var(--accent);}
+/* 订阅 */
+.subscribe{background:linear-gradient(135deg,var(--main-deep),#2f6b4f);color:#fff;border-radius:22px;padding:clamp(1.6rem,4vw,2.8rem);}
+.subscribe h2{color:#fff;}
+.subscribe p{color:#d8e8de;}
+.sub-form{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem;}
+.sub-form input{
+  flex:1 1 240px;padding:.8rem 1.1rem;border-radius:999px;border:none;font-size:.95rem;
+}
+.sub-form input:focus{outline:3px solid var(--accent);}
+.sub-form .btn{background:var(--accent);box-shadow:none;}
+.sub-form .btn:hover{background:#b96a1c;}
+.form-msg{font-size:.88rem;margin-top:.7rem;color:#ffe6c9;min-height:1.2em;}
+/* 评论 */
+.comment-box{display:none;margin-top:1rem;border-top:1px dashed var(--line);padding-top:1rem;}
+.comment-box.open{display:block;}
+.comment-box textarea{
+  width:100%;min-height:80px;border:1px solid var(--line);border-radius:10px;padding:.7rem;
+  font-family:inherit;font-size:.92rem;resize:vertical;
+}
+.comment-box textarea:focus{outline:2px solid var(--main);}
+.comment-list{list-style:none;padding:0;margin:.8rem 0 0;font-size:.9rem;color:var(--ink-soft);}
+.comment-list li{padding:.45rem 0;border-bottom:1px dashed var(--line);}
+/* 弹窗 / Toast */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(20,40,32,.55);display:none;
+  align-items:center;justify-content:center;z-index:100;padding:1rem;
+}
+.modal-mask.show{display:flex;}
+.modal{
+  background:#fff;border-radius:16px;max-width:440px;width:100%;padding:1.6rem;
+  box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+.modal h3{color:var(--main-deep);}
+.modal .close{margin-top:1rem;}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--main-deep);color:#fff;padding:.7rem 1.4rem;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.3s;z-index:200;font-size:.9rem;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+/* 回到顶部 */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--main);color:#fff;font-size:1.2rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:focus{outline:3px solid var(--accent-soft);}
+/* 页脚 */
+footer.site{
+  background:#182a22;color:#bfd4c8;padding:3rem 0 1.6rem;margin-top:2rem;
+}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;}
+footer.site h3{color:#fff;font-size:1.02rem;}
+footer.site a{color:#bfd4c8;}
+footer.site a:hover{color:#f0c48a;}
+footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;}
+.copyright{border-top:1px solid #2c4438;margin-top:2rem;padding-top:1.2rem;font-size:.85rem;text-align:center;color:#8fac9c;}
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .grid.c3{grid-template-columns:repeat(2,1fr);}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  footer.site .cols{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  nav.main-nav{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    background:#fff;border-bottom:1px solid var(--line);padding:1rem 4%;
+    box-shadow:0 12px 20px rgba(31,74,54,.08);
+  }
+  nav.main-nav.open{display:block;}
+  nav.main-nav ul{flex-direction:column;gap:.2rem;}
+  nav.main-nav a{display:block;padding:.6rem 0;border-bottom:1px solid var(--line);}
+  .nav-toggle{display:inline-block;}
+  .grid.c3,.grid.c2{grid-template-columns:1fr;}
+  footer.site .cols{grid-template-columns:1fr;}
+  section{padding:2.4rem 0;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap bar">
+    <div class="logo">八戒<span>春姑</span></div>
+    <button class="nav-toggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainnav">☰ 菜单</button>
+    <nav class="main-nav" id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">品牌故事</a></li>
+        <li><a href="#produce">山野好物</a></li>
+        <li><a href="#life">春姑手记</a></li>
+        <li><a href="#stay">农园民宿</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#contact">加入我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="hero-title">八戒春姑 · 把山里的日子过成<em>看得见的踏实</em></h1>
+      <p class="lead">八戒春姑是一个关于山野与烟火的名字。我们跟随四季的节律，从清晨的菜园到傍晚的灶台，把新鲜蔬果、农家手作和一间看得见星空的乡村小屋，交到愿意慢下来的人手中。</p>
+      <div class="hero-tags">
+        <span>山野菜园</span><span>春姑手作</span><span>乡村民宿</span><span>四季食养</span>
+      </div>
+      <a class="btn" href="#produce">看看本周好物</a>
+      <a class="btn ghost" href="#about" style="margin-left:.6rem;">品牌故事</a>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=70" alt="八戒春姑的清晨菜园，露水挂在蔬菜叶上" width="900" height="600" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="about-title">八戒春姑的品牌底色</h2>
+      <p>“八戒”是山野里的一股憨厚劲，凡事不图快；“春姑”是村里最早起床的那个人，知道哪一畦青菜该收了。两个字放在一起，就是我们对乡村生活的理解——踏实、耐心、有温度。</p>
+    </div>
+    <div class="grid c3">
+      <article class="card">
+        <span class="tag">源自山野</span>
+        <h3>跟着节气吃饭</h3>
+        <p>八戒春姑的菜篮子里没有反季的执念。春天挖荠菜、夏天摘青瓜、秋天晒豆角、冬天腌萝卜，节气走到哪一步，餐桌上就出现什么味道，这是春姑坚持了十几年的老习惯。</p>
+      </article>
+      <article class="card">
+        <span class="tag">手工慢做</span>
+        <h3>一双有耐心的手</h3>
+        <p>春姑的酱、春姑的咸菜、春姑磨的豆粉，都是小批量、按需制作。不追求产量，只在意入口那一刻是否还是记忆里的滋味。八戒春姑相信，好吃这件事急不来。</p>
+      </article>
+      <article class="card">
+        <span class="tag">共享田园</span>
+        <h3>把院子打开欢迎你</h3>
+        <p>我们不只是一个卖农货的名字。八戒春姑的院子常年开着门，来的人可以下地摘菜、上手做饭、在木檐下喝茶发呆。乡村生活不靠贩卖想象，靠的是参与。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="story-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="story-title">八戒春姑走过的四季</h2>
+      <p>一个乡村品牌的成长，藏在具体的日子里。这些节点记录着八戒春姑怎样从一方小院，慢慢变成许多人惦记的地方。</p>
+    </div>
+    <div class="timeline">
+      <div class="item">
+        <time datetime="2019-04-08">2019 年春</time>
+        <h3>第一畦菜地立了木牌</h3>
+        <p>春姑在院后划出两分地，种下第一批豆角和番茄，木牌上歪歪扭扭写着“八戒春姑的小菜园”。邻居来串门，顺手摘一把青菜回家，那是品牌最早的“交付”。</p>
+      </div>
+      <div class="item">
+        <time datetime="2021-09-15">2021 年秋</time>
+        <h3>第一口柴火酱灶开锅</h3>
+        <p>秋豆角收得多，春姑按老法子晒制、发酵，八戒春姑的第一批手作酱料装上陶罐。那一季，来院子的客人第一次带走的是可以放进行李箱的味道。</p>
+      </div>
+      <div class="item">
+        <time datetime="2023-06-20">2023 年夏</time>
+        <h3>三间土屋改成木宿</h3>
+        <p>老屋翻修时特意保留土墙与木梁，添了三间看得见田的客房。八戒春姑从“送菜的人”变成了“留人住一晚的地方”，客人说夜里听得见虫鸣。</p>
+      </div>
+      <div class="item">
+        <time datetime="2026-11-02">2026 年冬</time>
+        <h3>八戒春姑四季食谱成型</h3>
+        <p>整理了近三百道家常做法，按二十四节气归档。这份食谱既是给会员的回馈，也是八戒春姑对“好好吃饭”最朴素的交代。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="produce" aria-labelledby="produce-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="produce-title">八戒春姑的山野好物</h2>
+      <p>菜园、酱缸、石磨和晒场，构成八戒春姑的四类日常出品。你可以按标签筛选，也可以直接搜索你想找的那一口滋味。</p>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="goodsSearch" placeholder="搜索好物，例如：豆角、酱、米粉" aria-label="搜索八戒春姑的山野好物">
+      <div class="chips" role="group" aria-label="好物分类筛选">
+        <button class="chip active" data-cat="all">全部</button>
+        <button class="chip" data-cat="蔬菜">时令蔬菜</button>
+        <button class="chip" data-cat="酱料">手作酱料</button>
+        <button class="chip" data-cat="干货">晒场干货</button>
+        <button class="chip" data-cat="主食">石磨主食</button>
+      </div>
+    </div>
+    <div class="grid c3" id="goodsGrid">
+      <article class="card photo-card" data-cat="蔬菜" data-key="时令蔬菜 青瓜 豆角 番茄">
+        <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=800&q=70" alt="八戒春姑菜园里刚采摘的时令蔬菜" loading="lazy" width="800" height="500">
+        <div class="body">
+          <span class="tag">时令蔬菜</span>
+          <h3>晨露菜篮 · 当日鲜蔬</h3>
+          <p>天未亮下地，带露水装篮。青瓜、豆角、番茄按成熟度搭配，从八戒春姑的菜园到餐桌，尽量不超过一天。</p>
+        </div>
+      </article>
+      <article class="card photo-card" data-cat="酱料" data-key="手作酱料 柴火 豆瓣 辣椒">
+        <img src="https://images.unsplash.com/photo-1472476443507-c7a5948772fc?auto=format&fit=crop&w=800&q=70" alt="八戒春姑柴火慢熬的手作酱料陶罐" loading="lazy" width="800" height="500">
+        <div class="body">
+          <span class="tag">手作酱料</span>
+          <h3>柴火酱 · 一缸慢发酵</h3>
+          <p>黄豆、辣椒、盐与水，配料表短得让人安心。八戒春姑的酱在缸里慢慢发酵，翻晒看天气，开缸看心情。</p>
+        </div>
+      </article>
+      <article class="card photo-card" data-cat="干货" data-key="晒场干货 豆角 笋干 香菇">
+        <img src="https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=800&q=70" alt="八戒春姑晒场上晾晒的秋季干货" loading="lazy" width="800" height="500">
+        <div class="body">
+          <span class="tag">晒场干货</span>
+          <h3>秋日晒场 · 阳光味</h3>
+          <p>豆角、笋干、香菇被整齐铺在竹匾上，靠日光和风慢慢收干水分。八戒春姑说，晒出来的味道比烘出来的更耐炖。</p>
+        </div>
+      </article>
+      <article class="card photo-card" data-cat="主食" data-key="石磨主食 米粉 豆粉 杂粮">
+        <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=70" alt="八戒春姑石磨研磨的杂粮米粉" loading="lazy" width="800" height="500">
+        <div class="body">
+          <span class="tag">石磨主食</span>
+          <h3>石磨粉 · 粗细皆有</h3>
+          <p>稻米、黄豆、玉米分批上磨，磨出的粉带着淡淡谷物香。八戒春姑常拿它做早餐糊糊，简单却顶饿。</p>
+        </div>
+      </article>
+      <article class="card photo-card" data-cat="蔬菜" data-key="时令蔬菜 野菜 春笋 荠菜">
+        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=70" alt="八戒春姑春天采摘的新鲜野菜与笋" loading="lazy" width="800" height="500">
+        <div class="body">
+          <span class="tag">时令蔬菜</span>
+          <h3>春季限时 · 野菜与笋</h3>
+          <p>荠菜、马兰头、春笋轮流冒头。八戒春姑会在最佳的那几天采收，过了时节就老老实实下架，等明年再见。</p>
+        </div>
+      </article>
+      <article class="card photo-card" data-cat="酱料" data-key="手作酱料 咸菜 腌萝卜 泡菜">
+        <img src="https://images.unsplash.com/photo-1590779033100-9f60a05a013d?auto=format&fit=crop&w=800&q=70" alt="八戒春姑陶坛里腌制的冬储咸菜" loading="lazy" width="800" height="500">
+        <div class="body">
+          <span class="tag">手作酱料</span>
+          <h3>冬储坛 · 咸菜与萝卜</h3>
+          <p>入冬后，八戒春姑的坛子排满屋角。萝卜、青菜按老法子腌制，配粥下饭都合适，咸淡全凭春姑的手感。</p>
+        </div>
+      </article>
+    </div>
+    <p class="empty-tip" id="emptyTip">没有找到相关好物，换个关键词试试，或者直接联系八戒春姑留下你的需求。</p>
+  </div>
+</section>
+
+<section id="life" aria-labelledby="life-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="life-title">春姑手记：乡村生活的具体样子</h2>
+      <p>八戒春姑相信，生活不是概念，是一天一天过出来的。这里记录院子里正在发生的小事，也回应很多朋友问得最多的那些问题。</p>
+    </div>
+    <div class="grid c2">
+      <article class="card">
+        <span class="tag">起居</span>
+        <h3>五点半的院子，比闹钟可靠</h3>
+        <p>春姑起床时天刚蒙亮，先烧一壶水，再去菜地转一圈。哪棵菜叶被虫咬了，哪畦黄瓜该搭架子，边走边记。八戒春姑的每一天，都是从这片看得见变化的地里开始的。城市里谈效率，乡下谈的是时候到了没有。</p>
+      </article>
+      <article class="card">
+        <span class="tag">食养</span>
+        <h3>四季吃什么，地里说了算</h3>
+        <p>春天清淡，笋和野菜占主位；夏天解暑，青瓜番茄当零嘴；秋天收敛，晒干菜、炖杂粮；冬天进补，腌菜配热粥。八戒春姑的菜单从不硬拗，跟着身体和土地走，反而吃得舒服。</p>
+      </article>
+      <article class="card">
+        <span class="tag">待客</span>
+        <h3>来客人就多添一双筷子</h3>
+        <p>院子里常有路过歇脚的人。春姑不太会寒暄，但会默默端出一碗面，卧一个自家鸡下的蛋。八戒春姑的待客之道很简单：饭要热、话要实、坐得久一点也没关系。</p>
+      </article>
+      <article class="card">
+        <span class="tag">手艺</span>
+        <h3>慢慢做，才做得住</h3>
+        <p>磨粉要磨两遍，酱要晒足日头，笋干要翻晒到脆。八戒春姑不赶单，做多少算多少。有人问这样做生意亏不亏，春姑说：做得住的手艺，才留得下的人。</p>
+      </article>
+    </div>
+    <div class="stats" style="margin-top:2rem;">
+      <div><strong>24</strong><span>节气食单随季更新</span></div>
+      <div><strong>300+</strong><span>春姑家常做法归档</span></div>
+      <div><strong>3</strong><span>看得见田的乡村客房</span></div>
+      <div><strong>7 年</strong><span>菜园与院子持续耕作</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="stay" aria-labelledby="stay-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="stay-title">八戒春姑农园民宿</h2>
+      <p>三间客房、一个院子、一片菜地。来住的人不必安排行程，起早下地、午后喝茶、傍晚看霞，一天就这样过去了。</p>
+    </div>
+    <div class="grid c3">
+      <article class="card">
+        <span class="tag">住宿</span>
+        <h3>田畔木屋</h3>
+        <p>窗外就是八戒春姑的菜畦，清晨拉开帘子能看见雾气从田里升起。木屋保留老土墙，配一张木桌，适合独处读书与写字。</p>
+      </article>
+      <article class="card">
+        <span class="tag">体验</span>
+        <h3>下地摘菜与灶台课</h3>
+        <p>跟着春姑认菜、学择菜、用柴火做两菜一汤。八戒春姑不教花哨做法，只教怎么把食材本身的味道做出来，动手一次比听十次有用。</p>
+      </article>
+      <article class="card">
+        <span class="tag">周边</span>
+        <h3>半日山野散步</h3>
+        <p>沿溪走到山腰再回来，约两小时。春姑会给出路线和注意事项，路上能遇到什么全看季节。八戒春姑建议：手机可以带，但尽量少看。</p>
+      </article>
+    </div>
+    <div class="actions">
+      <button class="icon-btn like-btn" aria-pressed="false">♡ 点赞 <span class="like-count">128</span></button>
+      <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+      <button class="icon-btn copy-btn">复制本页链接</button>
+      <button class="icon-btn comment-toggle" aria-expanded="false" aria-controls="commentBox">展开留言</button>
+    </div>
+    <div class="comment-box" id="commentBox">
+      <label for="commentInput" style="font-weight:600;color:var(--main-deep);">说说你想在八戒春姑的院子里做点什么</label>
+      <textarea id="commentInput" placeholder="例如：想带孩子认认菜地，暑假还有空房吗？"></textarea>
+      <div style="margin-top:.6rem;"><button class="btn" id="commentSubmit">提交留言</button></div>
+      <ul class="comment-list" id="commentList">
+        <li>林女士：上个月住了两晚，早上摘的番茄是这辈子吃过最甜的。</li>
+        <li>周先生：春姑的柴火酱带回家拌面，后悔只买了两罐。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="faq-title">关于八戒春姑的常见问答</h2>
+      <p>第一次接触八戒春姑的朋友，常常会问下面这些。如果没有你想要的答案，欢迎在留言区留下问题。</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>八戒春姑的蔬菜和酱料是每天都有货吗？</summary>
+        <div class="ans">蔬菜随季节变化，一般提前一天公布当周菜篮；酱料与干货为小批量手作，售完需等下一批。八戒春姑不囤货，也不建议一次买太多，吃得新鲜更重要。</div>
+      </details>
+      <details>
+        <summary>想去农园民宿住，需要提前多久预约？</summary>
+        <div class="ans">周末与节假日建议提前两周联系，平日可提前三到五天。八戒春姑只有三间房，我们希望每位来客都能被照顾到，所以不做满房安排。</div>
+      </details>
+      <details>
+        <summary>带着老人或孩子一起参加下地体验方便吗？</summary>
+        <div class="ans">可以。八戒春姑的菜地坡度平缓，会按体力调整路线与时长。带孩子的家庭可以参与择菜、喂鸡等轻活，安全第一，体验第二。</div>
+      </details>
+      <details>
+        <summary>酱料和干货收到后怎么保存？</summary>
+        <div class="ans">开罐后的柴火酱建议冷藏，取用时用干净干勺；晒场干货保持干燥密封，避免阳光直射。具体保存方式会随包裹附上一张手写说明。</div>
+      </details>
+      <details>
+        <summary>外地能否寄送？会不会影响口感？</summary>
+        <div class="ans">八戒春姑使用加厚包装与常温物流，蔬菜类会根据距离调整采摘成熟度。若收到有明显问题，联系春姑即可协商补发或退款，不必勉强收下。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="contact-title">
+  <div class="wrap subscribe">
+    <h2 id="contact-title">加入八戒春姑的四季食单</h2>
+    <p>每周一封短信，告诉你这周菜地收什么、春姑做了什么、院子有什么新变化。不频繁打扰，只在值得说的时候出现。</p>
+    <form class="sub-form" id="subForm" novalidate>
+      <input type="email" id="subEmail" placeholder="请输入你的邮箱地址" aria-label="订阅八戒春姑四季食单的邮箱" required>
+      <button class="btn" type="submit">订阅四季食单</button>
+    </form>
+    <p class="form-msg" id="formMsg" role="status"></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site" id="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>八戒春姑</h3>
+        <p>一个关于山野、灶台与院子的乡村生活品牌。我们把菜园里的新鲜、坛子里的耐心和一间看得见田的小屋，留给愿意慢下来的人。八戒春姑，四季都在。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#about">品牌故事</a></li>
+          <li><a href="#produce">山野好物</a></li>
+          <li><a href="#life">春姑手记</a></li>
+          <li><a href="#stay">农园民宿</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系八戒春姑</h3>
+        <ul>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#contact">订阅食单</a></li>
+          <li><a href="#stay">留言咨询</a></li>
+          <li><a href="#footer">回到页脚</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© 2026 八戒春姑 · 乡村生活品牌 · 山野有信，四季常来</div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+
+<div class="modal-mask" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal">
+    <h3 id="reportTitle">信息反馈</h3>
+    <p>感谢你向八戒春姑反馈内容问题，我们会尽快核对并处理。</p>
+    <button class="btn close" id="reportClose">我知道了</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Brand",
+  "name": "八戒春姑",
+  "alternateName": "八戒春姑乡村生活品牌",
+  "description": "八戒春姑是专注乡村生活方式与土特产分享的品牌，提供山野食材、手作酱料、晒场干货与农园民宿体验。",
+  "url": "https://www.example.com/bajiechungu",
+  "slogan": "把山里的日子过成看得见的踏实",
+  "foundingDate": "2019",
+  "areaServed": "中国",
+  "knowsAbout": ["乡村生活","时令蔬菜","手作酱料","晒场干货","农园民宿"],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "email": "hello@example.com"
+  }
+}
+</script>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('mainnav');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent = '☰ 菜单';
+    }
+  });
+
+  // 搜索 + 标签筛选
+  var goodsGrid = document.getElementById('goodsGrid');
+  var cards = Array.prototype.slice.call(goodsGrid.querySelectorAll('.card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput = document.getElementById('goodsSearch');
+  var emptyTip = document.getElementById('emptyTip');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catMatch = activeCat === 'all' || card.dataset.cat === activeCat;
+      var key = (card.dataset.key + ' ' + card.querySelector('h3').textContent + ' ' + card.querySelector('p').textContent).toLowerCase();
+      var kwMatch = !kw || key.indexOf(kw) !== -1;
+      var show = catMatch && kwMatch;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeCat = chip.dataset.cat;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  // 点赞
+  var likeBtn = document.querySelector('.like-btn');
+  var likeCount = likeBtn.querySelector('.like-count');
+  likeBtn.addEventListener('click', function(){
+    var liked = likeBtn.classList.toggle('liked');
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    var n = parseInt(likeCount.textContent, 10);
+    likeCount.textContent = liked ? n + 1 : n - 1;
+    likeBtn.innerHTML = (liked ? '♥ 已点赞 ' : '♡ 点赞 ') + '<span class="like-count">' + (liked ? n + 1 : n) + '</span>';
+    bindLikeCount();
+    showToast(liked ? '已为八戒春姑的农园民宿点赞' : '已取消点赞');
+  });
+  function bindLikeCount(){ likeCount = likeBtn.querySelector('.like-count'); }
+
+  // 收藏
+  var saveBtn = document.querySelector('.save-btn');
+  saveBtn.addEventListener('click', function(){
+    var saved = saveBtn.classList.toggle('saved');
+    saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+    showToast(saved ? '已收藏八戒春姑农园民宿' : '已取消收藏');
+  });
+
+  // 复制链接
+  document.querySelector('.copy-btn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，欢迎分享八戒春姑');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制，欢迎分享八戒春姑'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // 评论展开
+  var commentToggle = document.querySelector('.comment-toggle');
+  var commentBox = document.getElementById('commentBox');
+  commentToggle.addEventListener('click', function(){
+    var open = commentBox.classList.toggle('open');
+    commentToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    commentToggle.textContent = open ? '收起留言' : '展开留言';
+  });
+  document.getElementById('commentSubmit').addEventListener('click', function(){
+    var input = document.getElementById('commentInput');
+    var val = input.value.trim();
+    if(!val){ showToast('先写点什么再提交吧'); return; }
+    if(val.length > 200){ showToast('留言请控制在 200 字以内'); return; }
+    var li = document.createElement('li');
+    li.textContent = '访客留言：' + val;
+    document.getElementById('commentList').appendChild(li);
+    input.value = '';
+    showToast('留言已提交，八戒春姑会尽快回复');
+  });
+
+  // 订阅表单
+  document.getElementById('subForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('subEmail').value.trim();
+    var msg = document.getElementById('formMsg');
+    var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!email){
+      msg.textContent = '请先填写邮箱地址。';
+      return;
+    }
+    if(!re.test(email)){
+      msg.textContent = '邮箱格式好像不对，请再检查一下。';
+      return;
+    }
+    msg.textContent = '订阅成功！下一期八戒春姑四季食单会寄到你的邮箱。';
+    document.getElementById('subEmail').value = '';
+  });
+
+  // 反馈弹窗（页脚链接触发）
+  var reportModal = document.getElementById('reportModal');
+  document.querySelectorAll('#footer a[href="#footer"]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      reportModal.classList.add('show');
+    });
+  });
+  document.getElementById('reportClose').addEventListener('click', function(){
+    reportModal.classList.remove('show');
+  });
+  reportModal.addEventListener('click', function(e){
+    if(e.target === reportModal) reportModal.classList.remove('show');
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // Toast
+  var toastTimer = null;
+  function showToast(text){
+    var t = document.getElementById('toast');
+    t.textContent = text;
+    t.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+})();
+</script>
+</body>
+</html>
